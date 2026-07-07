@@ -17,11 +17,12 @@ export interface VisualAssetConfig {
   slowMotion?: boolean;
 }
 
-export type ProjectStatus = "In Development" | "Completed" | "Maintained";
+export type ProjectStatus = "In Development" | "Completed" | "Maintained" | "Released - v1.0.0";
 
 export interface ProjectLinks {
   demo?: string;
   github?: string;
+  release?: string;
   /** When "soon", renders a muted, non-interactive "Case study in progress" affordance */
   caseStudy?: string | "soon";
 }
@@ -39,7 +40,7 @@ export interface Project {
   features?: string[];
   role: string;
   status: ProjectStatus;
-  category: "game" | "web" | "ai" | "app" | "fullstack";
+  category: "game" | "web" | "ai" | "app" | "fullstack" | "tool";
   size?: "large" | "medium" | "small";
   accentColor?: AccentColor;
   featured?: boolean;

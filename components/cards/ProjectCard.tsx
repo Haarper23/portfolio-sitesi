@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowUpRight, Code2, Tag } from "lucide-react";
 import type { Project, AccentColor } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +44,7 @@ function categoryLabel(cat: Project["category"]): string {
     case "ai":        return "AI / ML";
     case "fullstack": return "Backend";
     case "app":       return "App Dev";
+    case "tool":      return "Dev Tool";
     default:          return "Web";
   }
 }
@@ -52,7 +53,11 @@ const statusStyle: Record<Project["status"], { dot: string; text: string }> = {
   "In Development": { dot: "#f0a830", text: "rgba(240,168,48,0.92)" },
   "Completed":      { dot: "#56c08d", text: "rgba(86,192,141,0.92)" },
   "Maintained":     { dot: "#6cb4fc", text: "rgba(108,180,252,0.92)" },
+  "Released - v1.0.0": { dot: "#56c08d", text: "rgba(86,192,141,0.92)" },
 };
+
+const actionLinkClass =
+  "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-parchment/35 focus-visible:ring-offset-2 focus-visible:ring-offset-[#16161f]";
 
 export default function ProjectCard({ project }: { project: Project }) {
   const size   = project.size ?? "small";
@@ -171,7 +176,7 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       {/* ── Footer: role + actions ──────────────────────────────── */}
       <div
-        className="mt-5 pt-4 flex items-center justify-between gap-3"
+        className="mt-5 pt-4 flex flex-wrap items-center justify-between gap-3"
         style={{ borderTop: "1px solid rgba(245,240,232,0.07)" }}
       >
         <span
@@ -181,13 +186,13 @@ export default function ProjectCard({ project }: { project: Project }) {
           {project.role}
         </span>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
           {links.demo && (
             <a
               href={links.demo}
               target={links.demo.startsWith("http") ? "_blank" : undefined}
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors"
+              className={actionLinkClass}
               style={{
                 color: "rgba(245,240,232,0.85)",
                 border: "1px solid rgba(245,240,232,0.16)",
@@ -204,7 +209,7 @@ export default function ProjectCard({ project }: { project: Project }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${project.title} on GitHub`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors hover:text-parchment"
+              className={`${actionLinkClass} hover:text-parchment`}
               style={{
                 color: "rgba(245,240,232,0.6)",
                 border: "1px solid rgba(245,240,232,0.12)",
@@ -212,6 +217,22 @@ export default function ProjectCard({ project }: { project: Project }) {
             >
               <Code2 size={11} />
               GitHub
+            </a>
+          )}
+          {links.release && (
+            <a
+              href={links.release}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} release`}
+              className={`${actionLinkClass} hover:text-parchment`}
+              style={{
+                color: "rgba(245,240,232,0.6)",
+                border: "1px solid rgba(245,240,232,0.12)",
+              }}
+            >
+              <Tag size={11} />
+              Release
             </a>
           )}
           {links.caseStudy === "soon" ? (
@@ -224,7 +245,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           ) : links.caseStudy ? (
             <a
               href={links.caseStudy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors"
+              className={actionLinkClass}
               style={{ color: "rgba(245,240,232,0.6)", border: "1px solid rgba(245,240,232,0.12)" }}
             >
               Case Study
