@@ -12,6 +12,9 @@ import Skills              from "@/components/sections/Skills";
 import Approach            from "@/components/sections/Approach";
 import OpportunityCTA      from "@/components/sections/OpportunityCTA";
 import Contact             from "@/components/sections/Contact";
+import StatsStrip          from "@/components/sections/StatsStrip";
+import DevLog              from "@/components/sections/DevLog";
+import TerminalOverlay     from "@/components/ui/TerminalOverlay";
 
 export default function Home() {
   return (
@@ -21,6 +24,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <StatsStrip />
         <About />
         <Specializations />
         <FeaturedProject />
@@ -29,9 +33,11 @@ export default function Home() {
         <Skills />
         <Approach />
         <OpportunityCTA />
+        <DevLog />
         <Contact />
       </main>
       <Footer />
+      <TerminalOverlay />
     </>
   );
 }
