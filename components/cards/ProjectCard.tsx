@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { ArrowUpRight, Code2, Tag } from "lucide-react";
 import type { Project, AccentColor } from "@/types";
 import { cn } from "@/lib/utils";
+import StatusBadge from "@/components/ui/StatusBadge";
 
 const sizeClasses: Record<NonNullable<Project["size"]>, string> = {
   large:  "col-span-2 row-span-2 min-h-[360px]",
@@ -49,13 +50,6 @@ function categoryLabel(cat: Project["category"]): string {
   }
 }
 
-const statusStyle: Record<Project["status"], { dot: string; text: string }> = {
-  "In Development": { dot: "#f0a830", text: "rgba(240,168,48,0.92)" },
-  "Completed":      { dot: "#56c08d", text: "rgba(86,192,141,0.92)" },
-  "Maintained":     { dot: "#6cb4fc", text: "rgba(108,180,252,0.92)" },
-  "Released - v1.0.0": { dot: "#56c08d", text: "rgba(86,192,141,0.92)" },
-};
-
 const actionLinkClass =
   "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-parchment/35 focus-visible:ring-offset-2 focus-visible:ring-offset-[#16161f]";
 
@@ -63,7 +57,6 @@ export default function ProjectCard({ project }: { project: Project }) {
   const size   = project.size ?? "small";
   const accent = project.accentColor ?? "indigo";
   const isLarge = size === "large";
-  const status = statusStyle[project.status];
   const links  = project.links ?? {};
 
   return (
@@ -90,7 +83,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         )}
       />
 
-      {/* ── Header: category + status ───────────────────────────── */}
+      {/* ── Header: category ───────────────────────────── */}
       <div className="flex items-center justify-between gap-3 mb-5">
         <span
           className="label-mono"
@@ -98,24 +91,20 @@ export default function ProjectCard({ project }: { project: Project }) {
         >
           {categoryLabel(project.category)}
         </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
-          <span
-            className="inline-block w-1.5 h-1.5 rounded-full"
-            style={{ backgroundColor: status.dot }}
-          />
-          <span style={{ color: status.text }}>{project.status}</span>
-        </span>
       </div>
 
       {/* ── Title + kind ────────────────────────────────────────── */}
-      <h3
-        className={cn(
-          "font-display font-bold text-parchment tracking-tight leading-tight",
-          isLarge ? "text-3xl md:text-[2.6rem]" : "text-xl"
-        )}
-      >
-        {project.title}
-      </h3>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <h3
+          className={cn(
+            "font-display font-bold text-parchment tracking-tight leading-tight",
+            isLarge ? "text-3xl md:text-[2.6rem]" : "text-xl"
+          )}
+        >
+          {project.title}
+        </h3>
+        <StatusBadge status={project.status} />
+      </div>
       <p
         className="font-mono text-xs mt-1.5 mb-4"
         style={{ color: accentText[accent], opacity: 0.85 }}
